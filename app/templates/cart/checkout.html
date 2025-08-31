@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Finalizar Compra{% endblock %}
+
+{% block content %}
+<h2>Finalizar Compra</h2>
+
+{% if books or ebooks %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Livro / Ebook</th>
+            <th>Autor</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in books %}
+        <tr>
+            <td>{{ item.book.title if item.book else "Livro removido" }}</td>
+            <td>{{ item.book.author if item.book else "-" }}</td>
+            <td>R$ {{ "%.2f"|format(item.book.price) if item.book else "0.00" }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>R$ {{ "%.2f"|format(item.subtotal) if item.book else "0.00" }}</td>
+        </tr>
+        {% endfor %}
+
+        {% for item in ebooks %}
+        <tr>
+            <td>{{ item.title if item else "Ebook removido" }}</td>
+            <td>{{ item.author if item else "-" }}</td>
+            <td>R$ {{ "%.2f"|format(item.price) if item else "0.00" }}</td>
+            <td>1</td>
+            <td>R$ {{ "%.2f"|format(item.price) if item else "0.00" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><strong>Total:</strong> R$ {{ "%.2f"|format(total) }}</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <button type="submit" class="btn btn-success">Concluir Compra</button>
+</form>
+
+<form method="POST" action="{{ url_for('main.clear_cart') }}" class="d-inline">
+    <button type="submit" class="btn btn-outline-danger">🧹 Esvaziar Carrinho</button>
+</form>
+
+{% else %}
+<p>Seu carrinho está vazio.</p>
+<a class="btn btn-primary" href="{{ url_for('main.index') }}">Voltar à loja</a>
+{% endif %}
+{% endblock %}

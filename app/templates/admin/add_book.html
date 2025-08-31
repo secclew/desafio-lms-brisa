@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Adicionar Livro{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">➕ Adicionar Novo Livro</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        {% for field in form %}
+            {% for error in field.errors %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control form-control-lg") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.author.label(class="form-label") }}
+            {{ form.author(class="form-control form-control-lg") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.price.label(class="form-label") }}
+            {{ form.price(class="form-control form-control-lg") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.genre.label(class="form-label") }}
+            {{ form.genre(class="form-control form-control-lg") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control form-control-lg", rows="4") }}
+        </div>
+
+        {{ form.submit(class="btn btn-primary btn-lg") }}
+    </form>
+</div>
+{% endblock %}

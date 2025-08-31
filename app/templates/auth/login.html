@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Login - Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg p-4">
+                <h2 class="text-center mb-4">🔐 Login do Administrador</h2>
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+                        {{ form.username(class="form-control") }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+                        {{ form.email(class="form-control") }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+                        <div class="input-group">
+                           {{ form.password(class="form-control", id="loginPassword") }}
+                              <span class="input-group-text" onclick="togglePassword('loginPassword', 'loginEye')" style="cursor:pointer;">
+                                  <i class="bi bi-eye-slash" id="loginEye"></i>
+                              </span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        {{ form.remember(class="form-check-input") }}
+                        {{ form.remember.label(class="form-check-label") }}
+                    </div>
+                    
+                    <div class="d-grid">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

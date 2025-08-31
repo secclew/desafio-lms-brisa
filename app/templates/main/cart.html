@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Carrinho{% endblock %}
+
+{% block content %}
+<h2>🛒 Seu Carrinho</h2>
+
+{% if books or ebooks %}
+    <form method="POST" action="{{ url_for('main.checkout') }}">
+        <button type="submit" class="btn btn-success me-2">✅ Finalizar Compra</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('main.clear_cart') }}" class="d-inline">
+        <button type="submit" class="btn btn-outline-danger">🧹 Esvaziar Carrinho</button>
+    </form>
+
+    <h3 class="mt-4">Itens no Carrinho:</h3>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} - R$ {{ "%.2f"|format(book.price) }}</li>
+        {% endfor %}
+        {% for ebook in ebooks %}
+            <li>{{ ebook.title }} - R$ {{ "%.2f"|format(ebook.price) }} (Ebook)</li>
+        {% endfor %}
+    </ul>
+{% else %}
+<p class="text-muted">🛒 Seu carrinho está vazio.</p>
+<a class="btn btn-primary" href="{{ url_for('main.index') }}">Voltar à loja</a>
+{% endif %}
+{% endblock %}

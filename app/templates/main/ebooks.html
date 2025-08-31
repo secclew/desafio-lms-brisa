@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Lista de eBooks{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">💻 eBooks Disponíveis</h1>
+
+{% if books %}
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4 h-100">
+            <div class="ratio ratio-4x3">
+                <img src="{{ url_for('static', filename='images/' ~ (book.imagem if book.imagem else 'default.jpg')) }}"
+                     alt="Capa do livro {{ book.title }}"
+                     class="card-img-top img-fluid capa-livro"
+                     loading="lazy">
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text"><strong>Autor:</strong> {{ book.author }}</p>
+                <p class="card-text"><strong>Preço:</strong> R$ {{ "%.2f"|format(book.price) }}</p>
+                <p class="card-text"><strong>Gênero:</strong> {{ book.genre }}</p>
+                <p class="card-text"><strong>Gênero:</strong> {{ book.genre if book.genre else "Não informado" }}</p>
+
+
+                <!-- Badge eBook -->
+                <span class="badge bg-primary">💻 eBook</span>
+
+                <!-- Botão de compra / download -->
+                <form action="{{ url_for('main.buy_ebook', book_id=book.id) }}" method="post" class="mt-auto">
+                    <button type="submit" class="btn btn-success btn-sm w-100 mt-2">🛒 Comprar eBook</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center mt-4">
+    Nenhum eBook disponível no momento.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Loja{% endblock %}
+
+{% block content %}
+<h1>📖 Livros e Ebooks Disponíveis</h1>
+
+<div class="row">
+    <!-- Livros -->
+    {% if books %}
+        {% for book in books %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if book.image_filename %}
+                <img src="{{ url_for('static', filename='images/' ~ book.image_filename) }}" class="card-img-top" alt="{{ book.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }} <small class="text-muted">(Livro)</small></h5>
+                    <p class="card-text">Autor: {{ book.author }}</p>
+                    <p class="card-text">Preço: R$ {{ "%.2f"|format(book.price) }}</p>
+                    <a href="{{ url_for('main.book_detail', book_id=book.id) }}" class="btn btn-primary">Detalhes</a>
+                    {% if current_user.is_authenticated %}
+                    <form method="POST" action="{{ url_for('main.add_to_cart', book_id=book.id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-success">Adicionar ao Carrinho</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">Nenhum livro disponível no momento.</p>
+    {% endif %}
+
+    <!-- Ebooks -->
+    {% if ebooks %}
+        {% for ebook in ebooks %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if ebook.image_filename %}
+                <img src="{{ url_for('static', filename='images/' ~ ebook.image_filename) }}" class="card-img-top" alt="{{ ebook.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ ebook.title }} <small class="text-muted">(Ebook)</small></h5>
+                    <p class="card-text">Autor: {{ ebook.author }}</p>
+                    <p class="card-text">Preço: R$ {{ "%.2f"|format(ebook.price) }}</p>
+                    <p class="card-text">{{ ebook.description[:100] }}{% if ebook.description|length > 100 %}...{% endif %}</p>
+                    <a href="{{ url_for('main.ebook_detail', ebook_id=ebook.id) }}" class="btn btn-primary">Detalhes</a>
+                    {% if current_user.is_authenticated %}
+                    <form method="POST" action="{{ url_for('main.add_ebook_to_cart', ebook_id=ebook.id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-success">Adicionar ao Carrinho</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">Nenhum ebook disponível no momento.</p>
+    {% endif %}
+</div>
+{% endblock %}

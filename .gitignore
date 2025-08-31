@@ -1,0 +1,29 @@
+# Ambiente virtual
+venv/
+ENV/
+env/
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configurações do editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Banco de dados local
+*.db
+*.sqlite3
+
+# Arquivos de logs
+*.log
+
+# Pastas de uploads temporários
+uploads/

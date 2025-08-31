@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Minha Biblioteca{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">📚 Minha Biblioteca</h2>
+
+{% if items %}
+<div class="row">
+    {% for item in items %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ item.title }}</h5>
+                <p class="card-text"><strong>Autor:</strong> {{ item.author }}</p>
+                <p class="card-text">
+                    {{ item.description[:100] if item.description else "Sem descrição" }}
+                    {% if item.description and item.description|length > 100 %}...{% endif %}
+                </p>
+
+                {% if item.__tablename__ == "ebook" %}
+                    <a href="{{ url_for('main.my_library', ebook_id=item.id) }}" class="btn btn-primary">
+                        <i class="bi bi-download"></i> Baixar Ebook
+                    </a>
+                {% else %}
+                    <span class="badge bg-success">📦 Livro físico</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">Você ainda não comprou nada.</p>
+{% endif %}
+{% endblock %}

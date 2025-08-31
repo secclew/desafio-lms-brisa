@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Detalhes do Ebook{% endblock %}
+
+{% block content %}
+<div class="card mx-auto my-5" style="max-width: 600px;">
+    {% if ebook.image_filename %}
+    <img src="{{ url_for('static', filename='images/' ~ ebook.image_filename) }}" class="card-img-top" alt="{{ ebook.title }}">
+    {% endif %}
+    <div class="card-body">
+        <h3 class="card-title">{{ ebook.title }}</h3>
+        <p class="card-text"><strong>Autor:</strong> {{ ebook.author }}</p>
+        <p class="card-text"><strong>Preço:</strong> R$ {{ "%.2f"|format(ebook.price) }}</p>
+        <p class="card-text">{{ ebook.description }}</p>
+
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('main.download_ebook', ebook_id=ebook.id) }}" class="btn btn-success">Download</a>
+        {% else %}
+        <p class="text-muted">Faça login para baixar este ebook.</p>
+        {% endif %}
+
+        <a href="{{ url_for('main.ebooks') }}" class="btn btn-secondary mt-2">Voltar para Ebooks</a>
+    </div>
+</div>
+{% endblock %}
